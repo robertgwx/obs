@@ -3,7 +3,7 @@
 #reorder{width:100%;margin-top:6px}#order{width:min(94vw,460px);padding:12px;border:1px solid #444;border-radius:16px;background:#151515;color:white;max-height:85dvh}#order::backdrop{background:#000b}#orderList{overflow:auto;max-height:58dvh;overscroll-behavior:contain;margin:8px 0}#orderList>div{display:flex;align-items:center;gap:4px;border-bottom:1px solid #333;padding:5px 0}#orderList button,.grip{flex:none;width:44px;height:44px;font-size:20px;padding:0}#orderList button:disabled{opacity:.25}.grip{display:grid;place-items:center;touch-action:none;cursor:grab;color:#ffca54;user-select:none;-webkit-user-select:none}.moving{outline:1px solid #ffca54;outline-offset:-1px}.place{flex:1;min-width:0;font-size:14px}.place small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style><main><header><div><small>CANADA  /  SWOB</small><h1>Station Obs</h1></div><button id=refresh aria-label="Refresh observations">↻</button></header><div id=home>
 <nav id=modes></nav><select id=region aria-label=Province></select>
-<input type=search id=q placeholder="Search name, CYQX, MSC or WMO" aria-label="Search stations">
+<input type=search id=q placeholder="Search station name or code" aria-label="Search stations">
 <div class=row><select id=type aria-label="Station type"><option value="">All types</option><option value=AUTO>Automatic</option><option value=MAN>Manual</option></select><select id=sort aria-label=Sort><option id=custom value=custom hidden>My order</option><option value="">By code</option><option value=w>Windiest</option><option value=t>Warmest</option><option value=c>Coldest</option></select><button id=settings>Display</button></div><button id=reorder hidden>Reorder saved stations</button></div>
 <dialog id=order aria-labelledby=orderTitle><h2 id=orderTitle>Saved stations</h2><small>Drag the handle or tap the arrows.</small><div id=orderList></div><div class=row><button id=discard>Cancel</button><button class=active id=applyOrder>Done</button></div></dialog>
 <div id=options hidden></div><div id=status role=status>Loading directory…</div><div id=view></div>
@@ -123,10 +123,15 @@ function comfort(p){
  }
  return ''
 }
-function totals(m){
+function totals(m,grid=false){
  if(!m||/\bSPECI\b/.test(m.raw)||!/\b\d{4}00Z\b/.test(m.raw))return ''
  const r=m.raw.split(/\bRMK\b/)[1]||''
- const items=Array.from(r.matchAll(/\/([RS])(\d{2,3})(?=\/)/g),([,k,n])=>(k==='R'?'Rain '+Number(n)+' mm':'Snow '+Number(n)+' cm')+' /'+k+n+'/')
+ const groups=[...r.matchAll(/\/([RS])(\d{2,3})(?=\/)/g)]
+ if(grid)return groups.map(([,k,n])=>{
+ const rain=k==='R',label=rain?'Rain':'Snow'
+ return '<div><small>'+glyph(rain?8:9)+label+' /'+k+n+'/</small>'+Number(n)+(rain?' mm':' cm')+'<small>Since synoptic</small></div>'
+ }).join('')
+ const items=groups.map(([,k,n])=>(k==='R'?'Rain '+Number(n)+' mm':'Snow '+Number(n)+' cm')+' /'+k+n+'/')
  return items.length?'<div class=amounts>'+items.join(' · ')+'<small>Since last main synoptic report · '+esc(m.raw.match(/\b\d{4}00Z\b/)[0])+'</small></div>':''
 }
 /** NOAA solar position at observation time, with the standard sunrise horizon. */
@@ -186,7 +191,7 @@ function headline(p,s){
  }
  }
  const feel=comfort(p)
- return '<div class=now>'+symbol(label,isNight(s.coords,p.obs_date_tm))+'<span>'+esc(label)+source+'</span>'+(hide.includes(0)?'':'<div class=reading>'+fmt(p.air_temp,tu(),temp).replace(' ','')+(feel?'<small>'+feel+'</small>':'')+'</div>')+'</div>'+ (m&&Math.abs(Date.parse(m.time)-Date.parse(p.obs_date_tm))<3600000?totals(m):'')
+ return '<div class=now>'+symbol(label,isNight(s.coords,p.obs_date_tm))+'<span>'+esc(label)+source+'</span>'+(hide.includes(0)?'':'<div class=reading>'+fmt(p.air_temp,tu(),temp).replace(' ','')+(feel?'<small>'+feel+'</small>':'')+'</div>')+'</div>'
 }
 /** Prefer total coverage, then the greatest cumulative sky layer. */
 function skyCondition(p,main,remarks=''){
@@ -264,10 +269,11 @@ function card(s){
  const k=id(s),p=cache.get(k),fav=pins.includes(k),old=p&&Date.now()-Date.parse(p.obs_date_tm)>5400000
  let body='<small>'+(p===null?'No matching report':p===false?'Request failed. Tap refresh.':'Loading observations…')+'</small>'
  if(p){
- const a=metrics(p,s)
- body=`<time>${stamp(p)}</time>${headline(p,s)}<aside>${[2,3,10,1,4,5,6,7,8,9].filter(i=>!hide.includes(i)).map(i=>'<div class="'+([2,3,10].includes(i)?'wind':'')+'"><small>'+glyph(i)+windLabel(p,i)+'</small>'+a[i]+'</div>').join('')}</aside>`
+ const a=metrics(p,s),m=feeds?.met?.[s.iata_id]
+ const precip=m&&Math.abs(Date.parse(m.time)-Date.parse(p.obs_date_tm))<3600000?totals(m,true):''
+ body=`<time>${stamp(p)}</time>${headline(p,s)}<aside>${[2,3,10,1,4,5,6,7,8,9].filter(i=>!hide.includes(i)).map(i=>'<div class="'+([2,3,10].includes(i)?'wind':'')+'"><small>'+glyph(i)+windLabel(p,i)+'</small>'+a[i]+'</div>').join('')}${precip}</aside>`
  }
- return `<article class="${old?'old':''}" data-open="${k}"><div class=row><h3>${esc(code(s))} <em>${esc(s.auto_man)} · ${esc(s.data_provider)}</em></h3>${!active&&$('sort').value==='w'&&p&&strongest(p)!=null?'<span class=rank>Highest '+fmt(strongest(p),wu(),speed)+'</span>':''}<button class=star data-pin="${k}" aria-label="Toggle favourite" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><h2>${esc(s.name)}</h2><small>${esc(s.province_territory)} · MSC ${k}</small>${body}${active?(p?'<small>Max · 10 min shows the measured maximum when it exceeds the coded gust or no gust is coded. Windiest compares all available sustained winds, 10 min gusts or maxima and hourly peaks. A dash means no report.</small>'+raw(p):''):'<button class=link data-open="'+k+'">View observations '+glyph(11)+'</button>'}</article>`
+ return `<article class="${old?'old':''}" data-open="${k}"><div class=row><h3>${esc(code(s))} <em>${esc(s.auto_man)} · ${esc(s.data_provider)}</em></h3>${!active&&$('sort').value==='w'&&p&&strongest(p)!=null?'<span class=rank>Highest '+fmt(strongest(p),wu(),speed)+'</span>':''}<button class=star data-pin="${k}" aria-label="Toggle favourite" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><h2>${esc(s.name)}</h2><small>${esc(s.province_territory)}</small>${body}${active?(p?raw(p):''):'<button class=link data-open="'+k+'">View observations '+glyph(11)+'</button>'}</article>`
 }
 const pending=new Map(),queue=[]
 let running=0
