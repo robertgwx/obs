@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#080808"><title>Station Obs</title>
-<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080808;color:#f2f2f2;font:15px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:700px;margin:auto;padding:8px 11px 52px}header,.row,nav{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:4px 3px 10px}header small{letter-spacing:1.5px;font-size:10px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:16px;line-height:1.25}h3{font:600 19px monospace}small,footer,#status,label{display:block;font-size:12px;color:#adadad;line-height:1.45}a,summary{color:#ededed}button,input,select,article,section,#options{font:inherit;color:inherit;border:1px solid #353535;border-radius:10px;background:#1a1a1a;padding:8px;min-width:0}button,select,input{min-height:39px;font-size:14px;cursor:pointer}nav button,.row select{flex:1}input,#region{width:100%;margin:7px 0;font-size:16px}#region{margin-bottom:0}button.active{background:#eee;color:#0a0a0a;border-color:transparent;font-weight:600}#refresh,.star{font-size:22px;padding:0;width:40px;flex-shrink:0}.star{border:none;background:none;color:#aaa;min-height:32px}.star[aria-pressed=true]{color:white}#status{margin:8px 2px}article,section,#options{background:#171717;margin:8px 0;border-radius:14px;padding:10px 12px}article{padding-top:5px;padding-bottom:4px}article.old{border-color:#766346}.old time{color:#ffc263}time{font:11px monospace;color:#bcbcbc}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:8px 0;background:#303030;border:1px solid #303030;border-radius:10px;overflow:hidden}aside div{background:#111;padding:7px 6px;min-width:0;font-size:14px;font-weight:550;letter-spacing:-.35px}aside small{font-size:11px;font-weight:400;letter-spacing:0}section aside{grid-template-columns:1fr 1fr}article aside{margin-bottom:0}aside .wind{background:#252525}aside .wind small{color:#d2d2d2}summary{padding:9px 0;cursor:pointer}article p{line-height:1.35;margin:5px 0;font-size:14px}section p{margin:6px 0}footer{text-align:center;margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}svg{display:block;width:100%;background:#0a0a0a;border-radius:10px;margin:10px 0;touch-action:pan-y}#options label{display:inline-flex;align-items:center;margin-right:12px}input[type=checkbox]{width:18px;margin:0 6px 0 0}input{accent-color:#eee}details{border-bottom:1px solid #393939}#inspect{min-height:60px;font-size:14px;line-height:1.5}#slider{min-height:25px;padding:0}em{font:12px system-ui;color:#bbb}button.link{background:transparent;border:none;color:#ccc;padding:0;width:100%;min-height:34px;text-align:left;font-size:13px}button:active{opacity:.7}@media(max-width:365px){aside div{font-size:13px;padding:6px 4px}aside small{font-size:10px}main{padding-inline:6px}article{padding-inline:8px}}</style><main><header><div><small>CANADA  /  SWOB</small><h1>Station Obs</h1></div><button id=refresh aria-label="Refresh observations">↻</button></header><div id=home>
+<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080808;color:#f2f2f2;font:15px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:700px;margin:auto;padding:8px 11px 52px}header,.row,nav{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:4px 3px 10px}header small{letter-spacing:1.5px;font-size:10px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:16px;line-height:1.25}h3{font:600 19px monospace}small,footer,#status,label{display:block;font-size:12px;color:#adadad;line-height:1.45}a,summary{color:#ededed}button,input,select,article,section,#options{font:inherit;color:inherit;border:1px solid #353535;border-radius:10px;background:#1a1a1a;padding:8px;min-width:0}button,select,input{min-height:39px;font-size:14px;cursor:pointer}nav button,.row select{flex:1}input,#region{width:100%;margin:7px 0;font-size:16px}#region{margin-bottom:0}button.active{background:#eee;color:#0a0a0a;border-color:transparent;font-weight:600}#refresh,.star{font-size:22px;padding:0;width:40px;flex-shrink:0}.star{border:none;background:none;color:#aaa;min-height:32px}.star[aria-pressed=true]{color:white}#status{margin:8px 2px}article,section,#options{background:#171717;margin:8px 0;border-radius:14px;padding:10px 12px}article{padding-top:5px;padding-bottom:4px}article.old{border-color:#766346}.old time{color:#ffc263}time{font:11px monospace;color:#bcbcbc}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:8px 0;background:#303030;border:1px solid #303030;border-radius:10px;overflow:hidden}aside div{background:#111;padding:7px 6px;min-width:0;font-size:14px;font-weight:550;letter-spacing:-.35px}aside small{font-size:11px;font-weight:400;letter-spacing:0}section aside{grid-template-columns:1fr 1fr}article aside{margin-bottom:0}aside .wind{background:#252525}aside .wind small{color:#d2d2d2}summary{padding:9px 0;cursor:pointer}article p{line-height:1.35;margin:5px 0;font-size:14px}section p{margin:6px 0}footer{text-align:center;margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}svg{display:block;width:100%;background:#0a0a0a;border-radius:10px;margin:10px 0;touch-action:pan-y}#options label{display:inline-flex;align-items:center;margin-right:12px}input[type=checkbox]{width:18px;margin:0 6px 0 0}input{accent-color:#eee}details{border-bottom:1px solid #393939}#inspect{min-height:60px;font-size:14px;line-height:1.5}#slider{min-height:25px;padding:0}em{font:12px system-ui;color:#bbb}button.link{background:transparent;border:none;color:#ccc;padding:0;width:100%;min-height:34px;text-align:left;font-size:13px}button:active{opacity:.7}@media(max-width:365px){aside div{font-size:13px;padding:6px 4px}aside small{font-size:10px}main{padding-inline:6px}article{padding-inline:8px}}.star[aria-pressed=true]{color:#ffcd58}#refresh{color:#65dfcd}aside small{display:flex;gap:4px;align-items:center}svg.glyph{width:14px;height:14px;margin:0;flex:none;border-radius:0;background:none;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}button.link{display:flex;align-items:center;justify-content:space-between}button.link .glyph{color:#66d7bf;width:17px;height:17px}.rank{font-size:12px;color:#f5ce85;margin-left:auto;font-weight:600}article h3{flex-shrink:1}article>.row{flex-wrap:wrap;gap:3px}@media(max-width:375px){svg.glyph{width:12px;height:12px}aside small{gap:2px}}</style><main><header><div><small>CANADA  /  SWOB</small><h1>Station Obs</h1></div><button id=refresh aria-label="Refresh observations">↻</button></header><div id=home>
 <nav id=modes></nav><select id=region aria-label=Province></select>
 <input type=search id=q placeholder="Search name, CYQX, MSC or WMO" aria-label="Search stations">
 <div class=row><select id=type aria-label="Station type"><option value="">All types</option><option value=AUTO>Automatic</option><option value=MAN>Manual</option></select><select id=sort aria-label=Sort><option value="">By code</option><option value=w>Windiest</option><option value=t>Warmest</option><option value=c>Coldest</option></select><button id=settings>Display</button></div></div>
@@ -29,15 +29,39 @@ const temp=x=>imperial?x*1.8+32:x
 const speed=x=>imperial?x/1.609344:x
 const fmt=(x,u,fn=v=>v)=>x==null?'—':+fn(x).toFixed(1)+' '+u
 const tu=()=>imperial?'°F':'°C',wu=()=>imperial?'mph':'km/h'
+const symbols=[
+ ['#ff9279','M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0M12 10v8'],
+ ['#69d4be','M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2M9 15q0 2 2 3'],
+ ['#72dcce','M2 8h10a3 3 0 1 0-3-3M2 12h17a2 2 0 1 0-2-2M4 16h9a3 3 0 1 1-3 3'],
+ ['#ffc66b','M4 21V3l16 4v6L4 15M10 5v9M15 6v7'],
+ ['#87cfff','M6 19L18 5M6 5a2 2 0 1 0 .01 0M18 15a2 2 0 1 0 .01 0'],
+ ['#bca2ff','M2 12Q12-2 22 12Q12 26 2 12ZM12 9a3 3 0 1 0 .01 0'],
+ ['#c7afff','M3 18a10 10 0 1 1 18 0M12 15l4-6M6 12h1M12 6v1M17 12h1'],
+ ['#c7afff','M4 18h16M5 14l5-8 3 5 2-3 5 6'],
+ ['#81cfff','M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1 1 6ZM9 17l-1 3M14 17l-1 3'],
+ ['#a8e4ff','M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3'],
+ ['#ff9077','M2 14h5l4-10 4 16 3-9 2 3h2'],
+ ['#65dfcd','M4 12h15M13 6l6 6-6 6']
+]
+function glyph(i){
+ const [color,path]=symbols[i]
+ return '<svg aria-hidden="true" class="glyph" style="color:'+color+'" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
+}
+const highest=(...values)=>values.filter(Number.isFinite).reduce((a,b)=>a==null?b:Math.max(a,b),null)
+const ten=p=>highest(p.max_wnd_gst_spd_10m_pst10mts,p.max_wnd_spd_10m_pst10mts)
+const hour=p=>highest(p.max_wnd_spd_10m_pst1hr,p.max_pk_wnd_spd_10m_pst1hr)
+function strongest(p){
+ return highest(p.avg_wnd_spd_10m_pst1mt,p.avg_wnd_spd_10m_pst2mts,p.avg_wnd_spd_10m_pst10mts,ten(p),hour(p))
+}
 function windLabel(p,i){
  if(i===2)return wind(p)[2]?'Wind · '+wind(p)[2]+' min':'Wind'
- if(i===3&&p.max_wnd_gst_spd_10m_pst10mts==null&&p.max_wnd_spd_10m_pst10mts!=null)return 'Max · 10 min'
- if(i===10&&p.max_wnd_spd_10m_pst1hr==null&&p.max_pk_wnd_spd_10m_pst1hr!=null)return 'Reported peak · 1 h'
+ if(i===3&&ten(p)!=null&&ten(p)!==p.max_wnd_gst_spd_10m_pst10mts)return 'Max · 10 min'
+ if(i===10&&hour(p)!=null&&hour(p)!==p.max_wnd_spd_10m_pst1hr)return 'Reported peak · 1 h'
  return names[i]
 }
 function metrics(p){
  const [w,d,n]=wind(p),dir=d==null?'':Math.round(d)+'° '
- return [fmt(p.air_temp,tu(),temp),fmt(p.dwpt_temp,tu(),temp),w==null?'—':dir+fmt(w,wu(),speed),fmt(p.max_wnd_gst_spd_10m_pst10mts??p.max_wnd_spd_10m_pst10mts,wu(),speed),fmt(p.rel_hum,'%'),fmt(p.vis,imperial?'mi':'km',speed),fmt(p.mslp,'hPa'),fmt(p.stn_pres,'hPa'),fmt(p.pcpn_amt_pst1hr,imperial?'in':'mm',x=>imperial?x/25.4:x),fmt(p.snw_dpth,imperial?'in':'cm',x=>imperial?x/2.54:x),fmt(p.max_wnd_spd_10m_pst1hr??p.max_pk_wnd_spd_10m_pst1hr,wu(),speed)]
+ return [fmt(p.air_temp,tu(),temp),fmt(p.dwpt_temp,tu(),temp),w==null?'—':dir+fmt(w,wu(),speed),fmt(ten(p),wu(),speed),fmt(p.rel_hum,'%'),fmt(p.vis,imperial?'mi':'km',speed),fmt(p.mslp,'hPa'),fmt(p.stn_pres,'hPa'),fmt(p.pcpn_amt_pst1hr,imperial?'in':'mm',x=>imperial?x/25.4:x),fmt(p.snw_dpth,imperial?'in':'cm',x=>imperial?x/2.54:x),fmt(hour(p),wu(),speed)]
 }
 function stamp(p){
  const t=new Date(p.obs_date_tm),m=Math.floor((Date.now()-t)/60000)
@@ -87,9 +111,9 @@ function card(s){
  let body='<small>'+(p===null?'No matching report':p===false?'Request failed. Tap refresh.':'Loading observations…')+'</small>'
  if(p){
  const a=metrics(p)
- body=`<time>${stamp(p)}</time><p style="color:#ededed">${esc(condition(p))}</p><aside>${[2,3,10,0,1,4,5,6,7,8,9].filter(i=>!hide.includes(i)).map(i=>'<div class="'+([2,3,10].includes(i)?'wind':'')+'"><small>'+windLabel(p,i)+'</small>'+a[i]+'</div>').join('')}</aside>`
+ body=`<time>${stamp(p)}</time><p style="color:#ededed">${esc(condition(p))}</p><aside>${[2,3,10,0,1,4,5,6,7,8,9].filter(i=>!hide.includes(i)).map(i=>'<div class="'+([2,3,10].includes(i)?'wind':'')+'"><small>'+glyph(i)+windLabel(p,i)+'</small>'+a[i]+'</div>').join('')}</aside>`
  }
- return `<article class="${old?'old':''}" data-open="${k}"><div class=row><h3>${esc(code(s))} <em>${esc(s.auto_man)} · ${esc(s.data_provider)}</em></h3><button class=star data-pin="${k}" aria-label="Toggle favourite" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><h2>${esc(s.name)}</h2><small>${esc(s.province_territory)} · MSC ${k}</small>${body}${active?(p?'<small>Max · 10 min is the highest measured wind when no gust is coded. Peak · 1 h uses the hourly maximum. A dash means no report.</small>'+raw(p):''):'<button class=link data-open="'+k+'">View observations ›</button>'}</article>`
+ return `<article class="${old?'old':''}" data-open="${k}"><div class=row><h3>${esc(code(s))} <em>${esc(s.auto_man)} · ${esc(s.data_provider)}</em></h3>${!active&&$('sort').value==='w'&&p&&strongest(p)!=null?'<span class=rank>Highest '+fmt(strongest(p),wu(),speed)+'</span>':''}<button class=star data-pin="${k}" aria-label="Toggle favourite" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><h2>${esc(s.name)}</h2><small>${esc(s.province_territory)} · MSC ${k}</small>${body}${active?(p?'<small>Max · 10 min shows the measured maximum when it exceeds the coded gust or no gust is coded. Windiest compares all available sustained winds, 10 min gusts or maxima and hourly peaks. A dash means no report.</small>'+raw(p):''):'<button class=link data-open="'+k+'">View observations '+glyph(11)+'</button>'}</article>`
 }
 const pending=new Map(),queue=[]
 let running=0
@@ -111,13 +135,16 @@ function pump(){
 }
 let matches=[]
 function draw(){
- const list=matches.slice(0,limit),sort=$('sort').value
+ const sort=$('sort').value,all=mode==='Saved',rank=sort==='w'
+ const list=all||rank?matches.slice():matches.slice(0,limit)
  if(sort)list.sort((a,b)=>{
- function value(s){const p=cache.get(id(s))||{},x=sort==='w'?wind(p)[0]:p.air_temp;return x==null?-Infinity:sort==='c'?-x:x}
- return value(b)-value(a)
+ function value(s){const p=cache.get(id(s))||{},x=sort==='w'?strongest(p):p.air_temp;return x==null?-Infinity:sort==='c'?-x:x}
+ return value(b)-value(a)||code(a).localeCompare(code(b))
  })
- msg.textContent=matches.length?list.length+' of '+matches.length+' stations · '+list.filter(s=>cache.get(id(s))).length+' reporting'+(sort?' · Sorted within loaded stations':''):'No matches. Search under Station and tap ☆ to save.'
- view.innerHTML=list.map(card).join('')+(matches.length>limit?'<button id=more>Load more stations</button>':'')
+ const checked=rank?matches.filter(s=>cache.has(id(s))).length:0
+ if(!all&&list.length>limit)list.length=limit
+ msg.textContent=matches.length?(all?list.length+' saved':list.length+' of '+matches.length+' stations')+' · '+list.filter(s=>cache.get(id(s))).length+' reporting'+(rank?(checked<matches.length?' · Checking '+checked+'/'+matches.length:' · Highest wind first'):sort&&!all?' · Sorted within loaded stations':''):'No matches. Search under Station and tap ☆ to save.'
+ view.innerHTML=list.map(card).join('')+(!all&&matches.length>limit?'<button id=more>Load more stations</button>':'')
 }
 function home(){
  active='';epoch++;queue.length=0;$('home').hidden=false;region.hidden=mode!=='Province'
@@ -125,12 +152,12 @@ function home(){
  const term=fold(q.value.trim())
  matches=stations.filter(s=>(mode!=='Saved'||pins.includes(id(s)))&&(mode!=='Province'||s.province_territory===region.value)&&(!$('type').value||s.auto_man===$('type').value)&&fold([s.name,id(s),code(s),s.wmo_id,s.province_territory].join(' ')).includes(term))
  if(!term&&mode==='Station'){const first=localStorage.last||'8202249';matches.sort((a,b)=>(id(b)===first)-(id(a)===first))}
- draw();queue.push(...matches.slice(0,limit).map(s=>[id(s),epoch]));pump()
+ draw();queue.push(...(mode==='Saved'||$('sort').value==='w'?matches:matches.slice(0,limit)).map(s=>[id(s),epoch]));pump()
 }
 let timer
 q.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{limit=8;home()},350)}
 region.onchange=$('type').onchange=()=>{limit=8;home()}
-$('sort').onchange=draw
+$('sort').onchange=home
 function detail(k,h){
  clearTimeout(timer);active=k;period=h;localStorage.last=k;const gen=++epoch
  $('home').hidden=$('options').hidden=true;msg.textContent=''
