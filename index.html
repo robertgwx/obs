@@ -114,12 +114,23 @@ function headline(p,s){
  return '<div class=now>'+symbol(label)+'<span>'+esc(label)+'</span>'+(hide.includes(0)?'':'<div class=reading>'+fmt(p.air_temp,tu(),temp).replace(' ','')+(feel?'<small>'+feel+'</small>':'')+'</div>')+'</div>'+ (m&&Math.abs(Date.parse(m.time)-Date.parse(p.obs_date_tm))<3600000?totals(m):'')
 }
 /** Prefer total coverage, then the greatest cumulative sky layer. */
-function skyCondition(p,main){
+function skyCondition(p,main,remarks=''){
  const names=['Clear','Mainly clear','Partly cloudy','Mostly cloudy','Cloudy','Sky obscured']
  const t=p.tot_cld_amt
- if(Number.isFinite(t)&&t>=0&&t<=100)return names[t===0?0:t<40?1:t<=50?2:t<100?3:4]
- const levels={0:0,1:1,2:2,3:3,4:4,15:5,31:0,32:1,33:1,34:2,35:2,36:3,37:3,38:3,39:4,40:5,42:0,44:5,45:0,46:5,48:0}
+ if(Number.isFinite(t)&&t>=0&&t<=100)return names[t===0?0:t<40?1:t<=62.5?2:t<100?3:4]
+ const levels={0:0,1:1,2:2,3:3,4:4,15:5,31:0,32:1,33:1,34:2,35:2,36:2,37:3,38:3,39:4,40:5,42:0,44:5,45:0,46:5,48:0}
  const layers=Object.keys(p).filter(k=>/^cld_amt_code(_\d+)?$/.test(k)).map(k=>levels[p[k]]).filter(Number.isInteger)
+ /** Refine a categorical BKN only when every reported layer has an amount. */
+ const clouds=main.match(/\b(?:FEW|SCT|BKN|OVC)(?:\d{3}|\/{3})/g)||[]
+ const group=remarks.trim().split(/\s+/)[0]
+ if(clouds.some(c=>c.startsWith('BKN'))&&!clouds.some(c=>c.startsWith('OVC'))&&
+    !/\bVV/.test(main)&&!/\bAUTO\b/.test(main)&&
+    (!layers.length||Math.max(...layers)===3)&&
+    !Object.keys(p).some(k=>/^cld_amt_code(_\d+)?$/.test(k)&&p[k]>=37&&p[k]<=39)&&
+    /^(?:(?:AC|ACC|AS|CC|CS|CI|CB|CU|CF|TCU|NS|SC|ST|SF)[0-8])+$/.test(group)){
+ const amounts=group.match(/\d/g).map(Number)
+ if(amounts.length===clouds.length&&amounts.reduce((a,b)=>a+b,0)===5)return names[2]
+ }
  if(layers.length)return names[Math.max(...layers)]
  for(const [code,i] of [['VV',5],['OVC',4],['BKN',3],['SCT',2],['FEW',1]]){
  if(new RegExp('\\b'+code+'(?:\\d{3}|///)').test(main))return names[i]
@@ -139,7 +150,7 @@ function condition(p,report=''){
  return desc[0].toUpperCase()+desc.slice(1)
  }
  if(/\b[+-]?(?:FZ|TS|SH|BL)?(?:RA|SN|DZ|PL|GR){2}/.test(main))return 'Mixed precipitation'
- return skyCondition(p,main)
+ return skyCondition(p,main,report.split(/\bRMK\b/)[1])
 }
 let feeds=null,seq=0
 async function loadFeeds(){
