@@ -1,9 +1,11 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#080808"><title>Station Obs</title>
 <style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080808;color:#f2f2f2;font:15px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:700px;margin:auto;padding:8px 11px 52px}header,.row,nav{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:4px 3px 10px}header small{letter-spacing:1.5px;font-size:10px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:16px;line-height:1.25}h3{font:600 19px monospace}small,footer,#status,label{display:block;font-size:12px;color:#adadad;line-height:1.45}a,summary{color:#ededed}button,input,select,article,section,#options{font:inherit;color:inherit;border:1px solid #353535;border-radius:10px;background:#1a1a1a;padding:8px;min-width:0}button,select,input{min-height:39px;font-size:14px;cursor:pointer}nav button,.row select{flex:1}input,#region{width:100%;margin:7px 0;font-size:16px}#region{margin-bottom:0}button.active{background:#eee;color:#0a0a0a;border-color:transparent;font-weight:600}#refresh,.star{font-size:22px;padding:0;width:40px;flex-shrink:0}.star{border:none;background:none;color:#aaa;min-height:32px}.star[aria-pressed=true]{color:white}#status{margin:8px 2px}article,section,#options{background:#171717;margin:8px 0;border-radius:14px;padding:10px 12px}article{padding-top:5px;padding-bottom:4px}article.old{border-color:#766346}.old time{color:#ffc263}time{font:11px monospace;color:#bcbcbc}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:8px 0;background:#303030;border:1px solid #303030;border-radius:10px;overflow:hidden}aside div{background:#111;padding:7px 6px;min-width:0;font-size:14px;font-weight:550;letter-spacing:-.35px}aside small{font-size:11px;font-weight:400;letter-spacing:0}section aside{grid-template-columns:1fr 1fr}article aside{margin-bottom:0}aside .wind{background:#252525}aside .wind small{color:#d2d2d2}summary{padding:9px 0;cursor:pointer}article p{line-height:1.35;margin:5px 0;font-size:14px}section p{margin:6px 0}footer{text-align:center;margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}svg{display:block;width:100%;background:#0a0a0a;border-radius:10px;margin:10px 0;touch-action:pan-y}#options label{display:inline-flex;align-items:center;margin-right:12px}input[type=checkbox]{width:18px;margin:0 6px 0 0}input{accent-color:#eee}details{border-bottom:1px solid #393939}#inspect{min-height:60px;font-size:14px;line-height:1.5}#slider{min-height:25px;padding:0}em{font:12px system-ui;color:#bbb}button.link{background:transparent;border:none;color:#ccc;padding:0;width:100%;min-height:34px;text-align:left;font-size:13px}button:active{opacity:.7}@media(max-width:365px){aside div{font-size:13px;padding:6px 4px}aside small{font-size:10px}main{padding-inline:6px}article{padding-inline:8px}}.star[aria-pressed=true]{color:#ffcd58}#refresh{color:#65dfcd}aside small{display:flex;gap:4px;align-items:center}svg.glyph{width:14px;height:14px;margin:0;flex:none;border-radius:0;background:none;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}button.link{display:flex;align-items:center;justify-content:space-between}button.link .glyph{color:#66d7bf;width:17px;height:17px}.rank{font-size:12px;color:#f5ce85;margin-left:auto;font-weight:600}article h3{flex-shrink:1}article>.row{flex-wrap:wrap;gap:3px}@media(max-width:375px){svg.glyph{width:12px;height:12px}aside small{gap:2px}}.now{display:flex;align-items:center;gap:10px;margin:13px 0;font-size:16px;line-height:1.2}.now svg{width:clamp(36px,11vw,52px);height:auto;background:none;flex:none;margin:0;stroke-linecap:round;stroke-linejoin:round}.reading{margin-left:auto;text-align:right;font-size:clamp(30px,8.6vw,40px);letter-spacing:-1.5px;white-space:nowrap;font-weight:550}.reading small{letter-spacing:0;font-size:13px;color:#ddd}.amounts{font-size:14px;margin:8px 0}.now span{min-width:0;overflow-wrap:anywhere}
+#reorder{width:100%;margin-top:6px}#order{width:min(94vw,460px);padding:12px;border:1px solid #444;border-radius:16px;background:#151515;color:white;max-height:85dvh}#order::backdrop{background:#000b}#orderList{overflow:auto;max-height:58dvh;overscroll-behavior:contain;margin:8px 0}#orderList>div{display:flex;align-items:center;gap:4px;border-bottom:1px solid #333;padding:5px 0}#orderList button,.grip{flex:none;width:44px;height:44px;font-size:20px;padding:0}#orderList button:disabled{opacity:.25}.grip{display:grid;place-items:center;touch-action:none;cursor:grab;color:#ffca54;user-select:none;-webkit-user-select:none}.moving{outline:1px solid #ffca54;outline-offset:-1px}.place{flex:1;min-width:0;font-size:14px}.place small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style><main><header><div><small>CANADA  /  SWOB</small><h1>Station Obs</h1></div><button id=refresh aria-label="Refresh observations">↻</button></header><div id=home>
 <nav id=modes></nav><select id=region aria-label=Province></select>
 <input type=search id=q placeholder="Search name, CYQX, MSC or WMO" aria-label="Search stations">
-<div class=row><select id=type aria-label="Station type"><option value="">All types</option><option value=AUTO>Automatic</option><option value=MAN>Manual</option></select><select id=sort aria-label=Sort><option value="">By code</option><option value=w>Windiest</option><option value=t>Warmest</option><option value=c>Coldest</option></select><button id=settings>Display</button></div></div>
+<div class=row><select id=type aria-label="Station type"><option value="">All types</option><option value=AUTO>Automatic</option><option value=MAN>Manual</option></select><select id=sort aria-label=Sort><option id=custom value=custom hidden>My order</option><option value="">By code</option><option value=w>Windiest</option><option value=t>Warmest</option><option value=c>Coldest</option></select><button id=settings>Display</button></div><button id=reorder hidden>Reorder saved stations</button></div>
+<dialog id=order aria-labelledby=orderTitle><h2 id=orderTitle>Saved stations</h2><small>Drag the handle or tap the arrows.</small><div id=orderList></div><div class=row><button id=discard>Cancel</button><button class=active id=applyOrder>Done</button></div></dialog>
 <div id=options hidden></div><div id=status role=status>Loading directory…</div><div id=view></div>
 <footer>Environment and Climate Change Canada · <a href="https://api.weather.gc.ca/collections/swob-realtime">GeoMet</a><br>NOAA Aviation Weather Center · Check report times before use<br>Independent viewer · Local time uses your device</footer></main><script>
 const $=id=>document.getElementById(id),view=$('view'),msg=$('status'),q=$('q'),region=$('region')
@@ -115,12 +117,14 @@ function symbol(label,night){
  return '<svg aria-hidden="true" viewBox="0 0 48 48">'+(night?'<g transform="translate(-1 0) scale(.64)">'+moon+'</g>':'<circle cx="17" cy="17" r="12" fill="#ffcf63"/>')+'<g transform="'+(mainly?'translate(16 17) scale(.7)':label==='Partly cloudy'?'translate(9 13) scale(.86)':'translate(0 10)')+'">'+cloud+'</g></svg>'
  }
  const snow='M24 31v14m-6-11 12 8m-12 0 12-8'
- const rain='M15 33l-3 6m12-6-4 10m13-10-3 6'
+ const wet=label.split(' · ').find(x=>/rain|drizzle|shower|precip/i.test(x))||''
+ const rain=/heavy/i.test(wet)?'M13 33l-5 10M21 33l-5 10M29 33l-5 10M37 33l-5 10':
+ /light|drizzle/i.test(wet)?'M20 34l-2 5M30 34l-2 5':'M15 33l-3 6m12-6-4 10m13-10-3 6'
  const [colour,path]=/thunder|lightning/i.test(label)?['#ffca54','M26 22l-9 13h8l-4 10 12-15h-9l2-8Z']:
- /obscured|fog|mist|haze|smoke|dust|sand/i.test(label)?['#a5ced9','M9 34h25m-20 6h25']:
- /freezing|ice pellet|hail|rain.*snow|snow.*rain/i.test(label)?['#c5b0ff','M11 32l-3 7m31-7-3 7'+snow]:
+ /freezing (?:rain|drizzle)|ice pellet|hail|rain.*snow|snow.*rain/i.test(label)?['#c5b0ff','M11 32l-3 7m31-7-3 7'+snow]:
  /snow|ice crystal/i.test(label)?['#90deff',snow]:
- /rain|drizzle|shower|precip/i.test(label)?['#5fbaff',rain]:
+ wet?['#5fbaff',rain]:
+ /obscured|fog|mist|haze|smoke|dust|sand/i.test(label)?['#a5ced9','M9 34h25m-20 6h25']:
  /clear|sunny/i.test(label)?['#ffcf63','M24 5v5m0 28v5M5 24h5m28 0h5M10 10l4 4m20 20 4 4M10 38l4-4m20-20 4-4M14 24a10 10 0 1 0 20 0 10 10 0 1 0-20 0']:
  /cloud|overcast/i.test(label)?['#ccc','']:['#bbb','M17 18a7 7 0 1 1 11 6q-4 2-4 6m0 5v1']
  return '<svg aria-hidden="true" viewBox="0 0 48 48">'+(colour==='#bbb'||colour==='#ffcf63'?'':cloud)+'<path fill="none" stroke="'+colour+'" stroke-width="3" d="'+path+'"/></svg>'
@@ -251,11 +255,66 @@ function pump(){
  }).catch(()=>cache.set(k,false)).finally(()=>{pending.delete(k);running--;if(!active||active===k)requestPartner(k);if(!active)draw();else if(active===k||partners.get(active)===k)$('current').innerHTML=card(find(k));pump()})
  }
 }
+const order=$('order'),rows=$('orderList')
+let draft=[],drag=null
+function renderOrder(){
+ rows.innerHTML=draft.map((k,i)=>{
+ const s=find(k),name=s?code(s)+' · '+s.auto_man:k
+ return '<div><span class=grip aria-hidden=true>☰</span><div class=place>'+esc(name)+'<small>'+esc(s?.name||k)+'</small></div>'+[-1,1].map(step=>'<button data-step="'+step+'" aria-label="Move '+esc(name)+' '+(step<0?'up':'down')+'" '+(draft[i+step]==null?'disabled':'')+'>'+(step<0?'↑':'↓')+'</button>').join('')+'</div>'
+ }).join('')
+}
+$('reorder').onclick=()=>{
+ draft=pins.slice()
+ if(!localStorage.customOrder)draft.sort((a,b)=>code(find(a)||{msc_id:a}).localeCompare(code(find(b)||{msc_id:b})))
+ renderOrder();order.showModal();rows.scrollTop=0
+}
+$('discard').onclick=()=>order.close()
+$('applyOrder').onclick=()=>{
+ pins=draft.slice();localStorage.pins=JSON.stringify(pins);localStorage.customOrder='1'
+ $('sort').value='custom';q.value='';$('type').value='';order.close();home()
+}
+function moveRow(row,to){
+ const from=Array.from(rows.children).indexOf(row)
+ if(from<0||from===to||!rows.children[to])return
+ draft.splice(to,0,draft.splice(from,1)[0])
+ rows.insertBefore(row,rows.children[to+(to>from?1:0)]||null)
+ Array.from(rows.children).forEach((r,i)=>{
+ r.querySelectorAll('button').forEach(b=>b.disabled=draft[i+Number(b.dataset.step)]==null)
+ })
+}
+rows.onclick=e=>{
+ const b=e.target.closest('[data-step]')
+ if(!b)return
+ const row=b.parentElement
+ moveRow(row,Array.from(rows.children).indexOf(row)+Number(b.dataset.step))
+ row.scrollIntoView({block:'nearest'})
+ if(!b.disabled)b.focus({preventScroll:true})
+}
+function trackDrag(){
+ if(!drag)return
+ const box=rows.getBoundingClientRect(),y=drag.y
+ rows.scrollTop+=y<box.top+28?-6:y>box.bottom-28?6:0
+ const target=document.elementFromPoint(box.left+20,Math.max(box.top+1,Math.min(box.bottom-1,y)))?.closest('#orderList > div')
+ if(target&&target!==drag.row){
+ const rect=target.getBoundingClientRect(),down=target.offsetTop>drag.row.offsetTop
+ if(down?y>rect.top+rect.height/2:y<rect.top+rect.height/2)moveRow(drag.row,Array.from(rows.children).indexOf(target))
+ }
+ drag.frame=requestAnimationFrame(trackDrag)
+}
+rows.onpointerdown=e=>{
+ if(!e.target.closest('.grip')||drag)return
+ rows.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,row:e.target.parentElement,y:e.clientY}
+ drag.row.classList.add('moving');trackDrag()
+}
+rows.onpointermove=e=>{if(drag?.id===e.pointerId)drag.y=e.clientY}
+rows.onlostpointercapture=()=>{if(drag){cancelAnimationFrame(drag.frame);drag.row.classList.remove('moving');drag=null}}
 let matches=[]
 function draw(){
  const sort=$('sort').value,all=mode==='Saved',rank=sort==='w'
  const list=all||rank?matches.slice():matches.slice(0,limit)
- if(sort)list.sort((a,b)=>{
+ if(all&&sort==='custom')list.sort((a,b)=>pins.indexOf(id(a))-pins.indexOf(id(b)))
+ else if(sort)list.sort((a,b)=>{
  function value(s){const p=cache.get(id(s))||{},x=sort==='w'?strongest(p):p.air_temp;return x==null?-Infinity:sort==='c'?-x:x}
  return value(b)-value(a)||code(a).localeCompare(code(b))
  })
@@ -266,6 +325,9 @@ function draw(){
 }
 function home(){
  active='';epoch++;queue.length=0;$('home').hidden=false;region.hidden=mode!=='Province'
+ $('custom').hidden=mode!=='Saved'
+ $('reorder').hidden=mode!=='Saved'||pins.length<2
+ if(mode!=='Saved'&&$('sort').value==='custom')$('sort').value=''
  $('modes').innerHTML=buttons(['Province','Station','Saved'],mode,'mode')
  const term=fold(q.value.trim())
  matches=stations.filter(s=>(mode!=='Saved'||pins.includes(id(s)))&&(mode!=='Province'||s.province_territory===region.value)&&(!$('type').value||s.auto_man===$('type').value)&&fold([s.name,id(s),code(s),s.wmo_id,s.province_territory].join(' ')).includes(term))
@@ -351,7 +413,7 @@ function chart(rows,start,end){
 }
 document.onclick=async e=>{
  const b=e.target.closest('button'),d=b?.dataset||{}
- if(d.mode){mode=d.mode;q.value='';limit=8;home()}
+ if(d.mode){if(d.mode==='Saved'&&mode!=='Saved'&&localStorage.customOrder)$('sort').value='custom';mode=d.mode;q.value='';limit=8;home()}
  else if(d.units){imperial=d.units==='Imperial';localStorage.units=imperial?'us':'metric';options();draw()}
  else if(d.pin){
  pins=pins.includes(d.pin)?pins.filter(k=>k!==d.pin):[...pins,d.pin];localStorage.pins=JSON.stringify(pins)
@@ -374,6 +436,7 @@ async function init(){
  stations=data.features.map(f=>({...f.properties,coords:f.geometry?.coordinates})).sort((a,b)=>code(a).localeCompare(code(b)))
  indexPartners()
  for(const r of [...new Set(stations.map(s=>s.province_territory))].filter(Boolean).sort())region.add(new Option(r,r))
+ if(mode==='Saved'&&localStorage.customOrder)$('sort').value='custom'
  region.value='Nova Scotia';home()
  }catch{msg.textContent='Directory unavailable. Reload the page.'}
 }
