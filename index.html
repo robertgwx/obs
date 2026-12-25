@@ -66,9 +66,42 @@ const compass='N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ')
 function bearing(d){
  return Number.isFinite(d)&&d>=0&&d<=360?compass[Math.round(d/22.5)%16]:''
 }
-function metrics(p){
+/** Preserve the prevailing visibility group, excluding runway and remark values. */
+function metarVisibility(raw){
+ const group=raw?.split(/\b(?:RMK|TEMPO|BECMG)\b/)[0].match(/(?:^|\s)([MP]?(?:\d{1,2}\s+)?\d{1,3}\/[1-9]\d?|\b[MP]?\d{1,3}(?:\.\d+)?)SM(?=\s|=|$)/)
+ return group?group[1].replace(/\s+/g,' ')+' SM':''
+}
+function swobVisibility(p){
+ for(const k of ['vis','avg_vis_pst10mts']){
+ const value=p?.[k]
+ if(!Number.isFinite(value)||value<0)continue
+ const miles=value/(p[k+'-uom']==='m'?1609.344:1.609344)
+ const n=Math.round(miles*16)
+ if(n>0&&Math.abs(miles-n/16)<.004){
+ const part=['','1/16','1/8','3/16','1/4','5/16','3/8','7/16','1/2','9/16','5/8','11/16','3/4','13/16','7/8','15/16'][n%16]
+ return [Math.floor(n/16)||'',part,'SM'].filter(Boolean).join(' ')
+ }
+ return +miles.toFixed(2)+' SM'
+ }
+ return ''
+}
+function visibility(p,s){
+ const own=swobVisibility(p)
+ if(!s)return own||'—'
+ const m=feeds?.met?.[s.iata_id],other=cache.get(partners.get(id(s)))
+ const time=Date.parse(p.obs_date_tm)
+ const sources=[[m?.time,metarVisibility(m?.raw),/\bSPECI\b/.test(m?.raw)?'SPECI':'METAR'],[other?.obs_date_tm,swobVisibility(other),'MAN']]
+ const match=sources.filter(([t,v])=>v&&Math.abs(Date.parse(t)-time)<3600000)
+ .sort((a,b)=>Math.abs(Date.parse(a[0])-time)-Math.abs(Date.parse(b[0])-time))[0]
+ if(!match)return own||'—'
+ const [t,value,source]=match
+ if(Date.parse(t)===time&&source!=='MAN')return value
+ if(own)return own
+ return value+' · '+source+' '+new Date(t).toISOString().slice(11,16)+'Z'
+}
+function metrics(p,s){
  const [w,d,n]=wind(p),dir=w>0&&bearing(d)?bearing(d)+' ':''
- return [fmt(p.air_temp,tu(),temp),fmt(p.dwpt_temp,tu(),temp),w==null?'—':dir+fmt(w,wu(),speed),fmt(ten(p),wu(),speed),fmt(p.rel_hum,'%'),fmt(p.vis,imperial?'mi':'km',speed),fmt(p.mslp,'hPa'),fmt(p.stn_pres,'hPa'),fmt(p.pcpn_amt_pst1hr,imperial?'in':'mm',x=>imperial?x/25.4:x),fmt(p.snw_dpth,imperial?'in':'cm',x=>imperial?x/2.54:x),fmt(hour(p),wu(),speed)]
+ return [fmt(p.air_temp,tu(),temp),fmt(p.dwpt_temp,tu(),temp),w==null?'—':dir+fmt(w,wu(),speed),fmt(ten(p),wu(),speed),fmt(p.rel_hum,'%'),visibility(p,s),fmt(p.mslp,'hPa'),fmt(p.stn_pres,'hPa'),fmt(p.pcpn_amt_pst1hr,imperial?'in':'mm',x=>imperial?x/25.4:x),fmt(p.snw_dpth,imperial?'in':'cm',x=>imperial?x/2.54:x),fmt(hour(p),wu(),speed)]
 }
 function stamp(p){
  const t=new Date(p.obs_date_tm),m=Math.floor((Date.now()-t)/60000)
@@ -137,7 +170,7 @@ function indexPartners(){
 }
 function requestPartner(k){
  const other=partners.get(k),p=cache.get(k)
- if(other&&p&&!cache.has(other)&&!pending.has(other)&&!condition(p,'',true))queue.unshift([other,epoch])
+ if(other&&p&&!cache.has(other)&&!pending.has(other)&&(!condition(p,'',true)||!swobVisibility(p)))queue.unshift([other,epoch])
 }
 function headline(p,s){
  const m=feeds?.met?.[s.iata_id],same=m&&Date.parse(m.time)===Date.parse(p.obs_date_tm)
@@ -231,7 +264,7 @@ function card(s){
  const k=id(s),p=cache.get(k),fav=pins.includes(k),old=p&&Date.now()-Date.parse(p.obs_date_tm)>5400000
  let body='<small>'+(p===null?'No matching report':p===false?'Request failed. Tap refresh.':'Loading observations…')+'</small>'
  if(p){
- const a=metrics(p)
+ const a=metrics(p,s)
  body=`<time>${stamp(p)}</time>${headline(p,s)}<aside>${[2,3,10,1,4,5,6,7,8,9].filter(i=>!hide.includes(i)).map(i=>'<div class="'+([2,3,10].includes(i)?'wind':'')+'"><small>'+glyph(i)+windLabel(p,i)+'</small>'+a[i]+'</div>').join('')}</aside>`
  }
  return `<article class="${old?'old':''}" data-open="${k}"><div class=row><h3>${esc(code(s))} <em>${esc(s.auto_man)} · ${esc(s.data_provider)}</em></h3>${!active&&$('sort').value==='w'&&p&&strongest(p)!=null?'<span class=rank>Highest '+fmt(strongest(p),wu(),speed)+'</span>':''}<button class=star data-pin="${k}" aria-label="Toggle favourite" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><h2>${esc(s.name)}</h2><small>${esc(s.province_territory)} · MSC ${k}</small>${body}${active?(p?'<small>Max · 10 min shows the measured maximum when it exceeds the coded gust or no gust is coded. Windiest compares all available sustained winds, 10 min gusts or maxima and hourly peaks. A dash means no report.</small>'+raw(p):''):'<button class=link data-open="'+k+'">View observations '+glyph(11)+'</button>'}</article>`
@@ -345,7 +378,7 @@ function detail(k,h){
  queue.push([k,gen]);pump()
  if(h)historyRows(k,h,gen);else $('extra').innerHTML=extras(find(k))
 }
-const fields='obs_date_tm,air_temp,dwpt_temp,mslp,stn_pres,vis,rel_hum,max_wnd_gst_spd_10m_pst10mts,max_wnd_spd_10m_pst10mts,max_wnd_spd_10m_pst1hr,max_pk_wnd_spd_10m_pst1hr,'+['2mts','10mts','1mt'].flatMap(n=>['avg_wnd_spd_10m_pst'+n,'avg_wnd_dir_10m_pst'+n]).join(',')
+const fields='obs_date_tm,air_temp,dwpt_temp,mslp,stn_pres,vis,avg_vis_pst10mts,rel_hum,max_wnd_gst_spd_10m_pst10mts,max_wnd_spd_10m_pst10mts,max_wnd_spd_10m_pst1hr,max_pk_wnd_spd_10m_pst1hr,'+['2mts','10mts','1mt'].flatMap(n=>['avg_wnd_spd_10m_pst'+n,'avg_wnd_dir_10m_pst'+n]).join(',')
 async function historyRows(k,h,gen){
  const box=$('history'),end=Date.now(),start=end-h*3600000
  box.innerHTML='<section>Loading '+h+' hours of observations…</section>'
@@ -425,7 +458,7 @@ document.onclick=async e=>{
  else if(b?.id==='refresh'){loadFeeds();if(active){cache.delete(active);cache.delete(partners.get(active));detail(active,period)}else{cache.clear();home()}}
  else if(b?.id==='share'){
  const p=cache.get(active),s=find(active)
- const text=code(s)+' '+s.name+(p?'\n'+stamp(p)+'\n'+metrics(p).map((v,i)=>windLabel(p,i)+' '+v).join('\n'):'')+'\nECCC GeoMet'
+ const text=code(s)+' '+s.name+(p?'\n'+stamp(p)+'\n'+metrics(p,s).map((v,i)=>windLabel(p,i)+' '+v).join('\n'):'')+'\nECCC GeoMet'
  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);b.textContent='Copied'}}catch(err){if(err.name!=='AbortError')msg.textContent='Sharing unavailable'}
  }
  else if(!active&&e.target.closest('[data-open]')){backY=scrollY;detail(e.target.closest('[data-open]').dataset.open,0);scrollTo(0,0)}
