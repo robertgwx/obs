@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#080808"><title>Station Obs</title>
 <style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080808;color:#f2f2f2;font:15px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:700px;margin:auto;padding:8px 11px 52px}header,.row,nav{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:4px 3px 10px}header small{letter-spacing:1.5px;font-size:10px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:16px;line-height:1.25}h3{font:600 19px monospace}small,footer,#status,label{display:block;font-size:12px;color:#adadad;line-height:1.45}a,summary{color:#ededed}button,input,select,article,section,#options{font:inherit;color:inherit;border:1px solid #353535;border-radius:10px;background:#1a1a1a;padding:8px;min-width:0}button,select,input{min-height:39px;font-size:14px;cursor:pointer}nav button,.row select{flex:1}input,#region{width:100%;margin:7px 0;font-size:16px}#region{margin-bottom:0}button.active{background:#eee;color:#0a0a0a;border-color:transparent;font-weight:600}#refresh,.star{font-size:22px;padding:0;width:40px;flex-shrink:0}.star{border:none;background:none;color:#aaa;min-height:32px}.star[aria-pressed=true]{color:white}#status{margin:8px 2px}article,section,#options{background:#171717;margin:8px 0;border-radius:14px;padding:10px 12px}article{padding-top:5px;padding-bottom:4px}article.old{border-color:#766346}.old time{color:#ffc263}time{font:11px monospace;color:#bcbcbc}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:8px 0;background:#303030;border:1px solid #303030;border-radius:10px;overflow:hidden}aside div{background:#111;padding:7px 6px;min-width:0;font-size:14px;font-weight:550;letter-spacing:-.35px}aside small{font-size:11px;font-weight:400;letter-spacing:0}section aside{grid-template-columns:1fr 1fr}article aside{margin-bottom:0}aside .wind{background:#252525}aside .wind small{color:#d2d2d2}summary{padding:9px 0;cursor:pointer}article p{line-height:1.35;margin:5px 0;font-size:14px}section p{margin:6px 0}footer{text-align:center;margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}svg{display:block;width:100%;background:#0a0a0a;border-radius:10px;margin:10px 0;touch-action:pan-y}#options label{display:inline-flex;align-items:center;margin-right:12px}input[type=checkbox]{width:18px;margin:0 6px 0 0}input{accent-color:#eee}details{border-bottom:1px solid #393939}#inspect{min-height:60px;font-size:14px;line-height:1.5}#slider{min-height:25px;padding:0}em{font:12px system-ui;color:#bbb}button.link{background:transparent;border:none;color:#ccc;padding:0;width:100%;min-height:34px;text-align:left;font-size:13px}button:active{opacity:.7}@media(max-width:365px){aside div{font-size:13px;padding:6px 4px}aside small{font-size:10px}main{padding-inline:6px}article{padding-inline:8px}}.star[aria-pressed=true]{color:#ffcd58}#refresh{color:#65dfcd}aside small{display:flex;gap:4px;align-items:center}svg.glyph{width:14px;height:14px;margin:0;flex:none;border-radius:0;background:none;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}button.link{display:flex;align-items:center;justify-content:space-between}button.link .glyph{color:#66d7bf;width:17px;height:17px}.rank{font-size:12px;color:#f5ce85;margin-left:auto;font-weight:600}article h3{flex-shrink:1}article>.row{flex-wrap:wrap;gap:3px}@media(max-width:375px){svg.glyph{width:12px;height:12px}aside small{gap:2px}}.now{display:flex;align-items:center;gap:10px;margin:13px 0;font-size:16px;line-height:1.2}.now svg{width:clamp(36px,11vw,52px);height:auto;background:none;flex:none;margin:0;stroke-linecap:round;stroke-linejoin:round}.reading{margin-left:auto;text-align:right;font-size:clamp(30px,8.6vw,40px);letter-spacing:-1.5px;white-space:nowrap;font-weight:550}.reading small{letter-spacing:0;font-size:13px;color:#ddd}.amounts{font-size:14px;margin:8px 0}.now span{min-width:0;overflow-wrap:anywhere}
 #reorder{width:100%;margin-top:6px}#order{width:min(94vw,460px);padding:12px;border:1px solid #444;border-radius:16px;background:#151515;color:white;max-height:85dvh}#order::backdrop{background:#000b}#orderList{overflow:auto;max-height:58dvh;overscroll-behavior:contain;margin:8px 0}#orderList>div{display:flex;align-items:center;gap:4px;border-bottom:1px solid #333;padding:5px 0}#orderList button,.grip{flex:none;width:44px;height:44px;font-size:20px;padding:0}#orderList button:disabled{opacity:.25}.grip{display:grid;place-items:center;touch-action:none;cursor:grab;color:#ffca54;user-select:none;-webkit-user-select:none}.moving{outline:1px solid #ffca54;outline-offset:-1px}.place{flex:1;min-width:0;font-size:14px}.place small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.localwx summary{cursor:pointer;padding:9px 0;font-weight:550}.localwx p{white-space:pre-line;font-size:15px;line-height:1.45}.localwx a{color:#8ed9cf;font-size:13px}.localwx details{border-top:1px solid #363636;margin-top:6px}.localwx time{margin:4px 0}.localwx strong{font-size:15px;font-weight:600}.localwx .bulletin{color:#ddd;overflow-wrap:anywhere}
+.localwx summary{cursor:pointer;padding:9px 0;font-weight:550}.localwx p{white-space:pre-line;font-size:15px;line-height:1.45}#outlook strong{display:block}#outlook time{display:block;margin:4px 0 12px}.localwx details{border-top:1px solid #363636;margin-top:6px}.localwx time{margin:4px 0}.localwx strong{font-size:15px;font-weight:600}.localwx .bulletin{color:#ddd;overflow-wrap:anywhere}
 </style><main><header><div><small>CANADA  /  SWOB</small><h1>Station Obs</h1></div><button id=refresh aria-label="Refresh observations">↻</button></header><div id=home>
 <nav id=modes></nav><select id=region aria-label=Province></select>
 <input type=search id=q placeholder="Search station name or code" aria-label="Search stations">
@@ -477,7 +477,7 @@ async function forecastHTML(point){
  const [cities,zones]=await Promise.all([cityIndex,covering('public-standard-forecast-zones',point).catch(()=>[])])
  const ranked=cities.filter(c=>c.geometry?.coordinates).map(c=>({c,km:distanceKm(point,c.geometry.coordinates)})).sort((a,b)=>a.km-b.km)
  const match=ranked.find(({c})=>zones.some(z=>inside(c.geometry.coordinates,z.geometry)))
- const {c,km}=match||ranked[0]
+ const {c}=match||ranked[0]
  const result=await fetchRows(geo+'citypageweather-realtime/items/'+encodeURIComponent(c.id)+'?f=json')
  const p=result.properties,g=p.forecastGroup,t=g?.timestamp?.en
  if(!g?.forecasts?.length||!Number.isFinite(Date.parse(t))||Date.now()-Date.parse(t)>86400000)throw Error()
@@ -487,7 +487,7 @@ async function forecastHTML(point){
  return i?'<details><summary>'+name+'</summary>'+text+'</details>':'<strong>'+name+'</strong>'+text
  })
  if(!periods.length)throw Error()
- return '<strong>ECCC '+(match?'forecast':'nearby forecast')+' · '+esc(p.name.en)+'</strong><small>'+Math.round(km)+' km from station · '+esc(p.region?.en)+'</small><time>Issued '+localDate(t)+'</time>'+periods.join('')
+ return '<strong>ECCC forecast</strong><time>Issued '+localDate(t)+'</time>'+periods.join('')
 }
 function localWeather(s,gen){
  const run=++wxGeneration,point=s.coords?.slice(0,2)
@@ -495,7 +495,6 @@ function localWeather(s,gen){
  $('warnings').textContent='Station coordinates unavailable. Check ECCC for alerts.'
  return
  }
- const link='<a href="https://weather.gc.ca/en/location/index.html?coords='+point[1].toFixed(2)+','+point[0].toFixed(2)+'" target="_blank" rel="noopener">Open ECCC weather</a>'
  async function panel(key,name,load){
  const el=$(key)
  if(!el.innerHTML)el.innerHTML='<section>Checking ECCC '+name+'…</section>'
@@ -503,7 +502,7 @@ function localWeather(s,gen){
  try{body=await load()}catch{body='<p>Could not verify ECCC '+name+'.</p>'}
  if(gen!==epoch||run!==wxGeneration)return
  const expanded=new Set(Array.from(el.querySelectorAll('details[open] summary'),x=>x.textContent))
- el.innerHTML='<section>'+body+link+'</section>'
+ el.innerHTML='<section>'+body+'</section>'
  for(const item of el.querySelectorAll('details'))item.open=expanded.has(item.querySelector('summary').textContent)
  }
  panel('warnings','alerts',async()=>alertsHTML(await covering('weather-alerts',point),Date.now()))
