@@ -1,6 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#091421"><title>Station Obs</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#091421;color:#eef7ff;font:16px -apple-system,system-ui,sans-serif}main{max-width:720px;margin:auto;padding:15px 14px 60px}header,.row,nav{display:flex;align-items:center;gap:7px;justify-content:space-between}header{background:radial-gradient(ellipse at 90% 130%,#68cbca70,transparent 60%),repeating-radial-gradient(ellipse at 85% 170%,transparent 0 15px,#94dcff20 16px 17px),#14314d;padding:20px;border-radius:23px;margin-bottom:15px}h1,h2,h3,p{margin:5px 0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:20px}h3{font:600 21px monospace}small,footer,#status,label{display:block;font-size:13px;color:#adc3d7;line-height:1.65}header small,a,summary{color:#86e6d9}button,input,select,article,section,#options{font:inherit;color:inherit;border:1px solid #294159;border-radius:14px;background:#132338;padding:11px;min-width:0}button,select,input{min-height:45px;font-size:14px;cursor:pointer}nav button,.row select{flex:1}input,#region{width:100%;margin:10px 0;font-size:16px}#region{margin-bottom:0}button.active{background:#74c5ff;color:#081825;border-color:transparent;font-weight:600}#refresh,.star{border-radius:50%;font-size:25px;padding:4px;width:46px;color:#82cdff;flex-shrink:0}#status{margin:13px 0}article,section,#options{background:#172a40;margin:12px 0;border-radius:21px;padding:16px}article{border-left:3px solid #65dcca}article.old{border-left-color:#ffc263}.old time{color:#ffc263}time{font:12px monospace;color:#b0c6db}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:14px 0}aside div{background:#0b1929;padding:10px;border-radius:12px;font-size:15px}aside small{font-size:12px}summary{padding:10px 0;cursor:pointer}article p{line-height:1.5;margin:12px 0}footer{text-align:center;margin-top:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}svg{display:block;width:100%;background:#091727;border-radius:14px;margin:12px 0;touch-action:pan-y}#options label{display:inline-flex;align-items:center;margin-right:14px}input[type=checkbox]{width:19px;margin:0 7px 0 0;accent-color:#79e1cf}details{border-bottom:1px solid #304760}#inspect{min-height:60px;font-size:14px;line-height:1.6}#slider{min-height:25px;padding:0}em{font-style:normal;font-size:12px;color:#86e6d9}button.link{background:transparent;border:none;color:#8ad2ff;padding:0}button:active{opacity:.7}
-</style><main><header><div><small>CANADA  /  SWOB</small><h1>Station Obs</h1></div><button id=refresh aria-label="Refresh observations">↻</button></header><div id=home>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#080808"><title>Station Obs</title>
+<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080808;color:#f2f2f2;font:15px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:700px;margin:auto;padding:8px 11px 52px}header,.row,nav{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:4px 3px 10px}header small{letter-spacing:1.5px;font-size:10px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:16px;line-height:1.25}h3{font:600 19px monospace}small,footer,#status,label{display:block;font-size:12px;color:#adadad;line-height:1.45}a,summary{color:#ededed}button,input,select,article,section,#options{font:inherit;color:inherit;border:1px solid #353535;border-radius:10px;background:#1a1a1a;padding:8px;min-width:0}button,select,input{min-height:39px;font-size:14px;cursor:pointer}nav button,.row select{flex:1}input,#region{width:100%;margin:7px 0;font-size:16px}#region{margin-bottom:0}button.active{background:#eee;color:#0a0a0a;border-color:transparent;font-weight:600}#refresh,.star{font-size:22px;padding:0;width:40px;flex-shrink:0}.star{border:none;background:none;color:#aaa;min-height:32px}.star[aria-pressed=true]{color:white}#status{margin:8px 2px}article,section,#options{background:#171717;margin:8px 0;border-radius:14px;padding:10px 12px}article{padding-top:5px;padding-bottom:4px}article.old{border-color:#766346}.old time{color:#ffc263}time{font:11px monospace;color:#bcbcbc}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:8px 0;background:#303030;border:1px solid #303030;border-radius:10px;overflow:hidden}aside div{background:#111;padding:7px 6px;min-width:0;font-size:14px;font-weight:550;letter-spacing:-.35px}aside small{font-size:11px;font-weight:400;letter-spacing:0}section aside{grid-template-columns:1fr 1fr}article aside{margin-bottom:0}aside .wind{background:#252525}aside .wind small{color:#d2d2d2}summary{padding:9px 0;cursor:pointer}article p{line-height:1.35;margin:5px 0;font-size:14px}section p{margin:6px 0}footer{text-align:center;margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}svg{display:block;width:100%;background:#0a0a0a;border-radius:10px;margin:10px 0;touch-action:pan-y}#options label{display:inline-flex;align-items:center;margin-right:12px}input[type=checkbox]{width:18px;margin:0 6px 0 0}input{accent-color:#eee}details{border-bottom:1px solid #393939}#inspect{min-height:60px;font-size:14px;line-height:1.5}#slider{min-height:25px;padding:0}em{font:12px system-ui;color:#bbb}button.link{background:transparent;border:none;color:#ccc;padding:0;width:100%;min-height:34px;text-align:left;font-size:13px}button:active{opacity:.7}@media(max-width:365px){aside div{font-size:13px;padding:6px 4px}aside small{font-size:10px}main{padding-inline:6px}article{padding-inline:8px}}</style><main><header><div><small>CANADA  /  SWOB</small><h1>Station Obs</h1></div><button id=refresh aria-label="Refresh observations">↻</button></header><div id=home>
 <nav id=modes></nav><select id=region aria-label=Province></select>
 <input type=search id=q placeholder="Search name, CYQX, MSC or WMO" aria-label="Search stations">
 <div class=row><select id=type aria-label="Station type"><option value="">All types</option><option value=AUTO>Automatic</option><option value=MAN>Manual</option></select><select id=sort aria-label=Sort><option value="">By code</option><option value=w>Windiest</option><option value=t>Warmest</option><option value=c>Coldest</option></select><button id=settings>Display</button></div></div>
@@ -13,7 +12,7 @@ let stations=[],pins=JSON.parse(localStorage.pins||'[]'),mode=pins.length?'Saved
 const id=s=>s.msc_id,code=s=>s.iata_id||id(s),find=k=>stations.find(s=>id(s)===k)
 const fold=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const buttons=(arr,current,action)=>arr.map(v=>`<button class="${v===current?'active':''}" data-${action}="${v}">${v}</button>`).join('')
-const names=['Temperature','Dew point','Wind','Gust','Humidity','Visibility','MSLP','Station pressure','Precip · 1 h','Snow depth']
+const names=['Temperature','Dew point','Wind','Gust · 10 min','Humidity','Visibility','MSLP','Station pressure','Precip · 1 h','Snow depth','Peak · 1 h']
 function options(){
  $('options').innerHTML='<nav>'+buttons(['Metric','Imperial'],imperial?'Imperial':'Metric','units')+'</nav>'+names.map((k,i)=>`<label><input type=checkbox data-field="${i}" ${hide.includes(i)?'':'checked'}>${k}</label>`).join('')
 }
@@ -30,9 +29,15 @@ const temp=x=>imperial?x*1.8+32:x
 const speed=x=>imperial?x/1.609344:x
 const fmt=(x,u,fn=v=>v)=>x==null?'—':+fn(x).toFixed(1)+' '+u
 const tu=()=>imperial?'°F':'°C',wu=()=>imperial?'mph':'km/h'
+function windLabel(p,i){
+ if(i===2)return wind(p)[2]?'Wind · '+wind(p)[2]+' min':'Wind'
+ if(i===3&&p.max_wnd_gst_spd_10m_pst10mts==null&&p.max_wnd_spd_10m_pst10mts!=null)return 'Max · 10 min'
+ if(i===10&&p.max_wnd_spd_10m_pst1hr==null&&p.max_pk_wnd_spd_10m_pst1hr!=null)return 'Reported peak · 1 h'
+ return names[i]
+}
 function metrics(p){
  const [w,d,n]=wind(p),dir=d==null?'':Math.round(d)+'° '
- return [fmt(p.air_temp,tu(),temp),fmt(p.dwpt_temp,tu(),temp),w==null?'—':dir+fmt(w,wu(),speed),fmt(p.max_wnd_gst_spd_10m_pst10mts,wu(),speed),fmt(p.rel_hum,'%'),fmt(p.vis,imperial?'mi':'km',speed),fmt(p.mslp,'hPa'),fmt(p.stn_pres,'hPa'),fmt(p.pcpn_amt_pst1hr,imperial?'in':'mm',x=>imperial?x/25.4:x),fmt(p.snw_dpth,imperial?'in':'cm',x=>imperial?x/2.54:x)]
+ return [fmt(p.air_temp,tu(),temp),fmt(p.dwpt_temp,tu(),temp),w==null?'—':dir+fmt(w,wu(),speed),fmt(p.max_wnd_gst_spd_10m_pst10mts??p.max_wnd_spd_10m_pst10mts,wu(),speed),fmt(p.rel_hum,'%'),fmt(p.vis,imperial?'mi':'km',speed),fmt(p.mslp,'hPa'),fmt(p.stn_pres,'hPa'),fmt(p.pcpn_amt_pst1hr,imperial?'in':'mm',x=>imperial?x/25.4:x),fmt(p.snw_dpth,imperial?'in':'cm',x=>imperial?x/2.54:x),fmt(p.max_wnd_spd_10m_pst1hr??p.max_pk_wnd_spd_10m_pst1hr,wu(),speed)]
 }
 function stamp(p){
  const t=new Date(p.obs_date_tm),m=Math.floor((Date.now()-t)/60000)
@@ -60,7 +65,7 @@ async function loadFeeds(){
 function aviation(s){
  const m=feeds?.met?.[s.iata_id]
  if(!m)return ''
- return '<section><small>METAR / SPECI · NOAA Aviation Weather Center</small><time style="color:'+(Date.now()-Date.parse(m.time)>5400000?'#ffc263':'#86e6d9')+'">'+esc(stamp({obs_date_tm:m.time}))+'</time><p style="font:15px/1.55 monospace;overflow-wrap:anywhere;user-select:text">'+esc(m.raw)+'</p></section>'
+ return '<section><small>METAR / SPECI · NOAA Aviation Weather Center</small><time style="color:'+(Date.now()-Date.parse(m.time)>5400000?'#ffc263':'#ededed')+'">'+esc(stamp({obs_date_tm:m.time}))+'</time><p style="font:15px/1.55 monospace;overflow-wrap:anywhere;user-select:text">'+esc(m.raw)+'</p></section>'
 }
 function extras(s){
  if(!feeds)return '<section>'+(feeds===null?'Loading bulletins…':'Bulletin feed unavailable. Check the GitHub Actions run.')+'</section>'
@@ -81,10 +86,10 @@ function card(s){
  const k=id(s),p=cache.get(k),fav=pins.includes(k),old=p&&Date.now()-Date.parse(p.obs_date_tm)>5400000
  let body='<small>'+(p===null?'No matching report':p===false?'Request failed. Tap refresh.':'Loading observations…')+'</small>'
  if(p){
- const a=metrics(p),n=wind(p)[2]
- body=`<time>${stamp(p)}</time><p style="color:#86e6d9">${esc(condition(p))}</p><aside>${a.map((v,i)=>hide.includes(i)?'':'<div><small>'+names[i]+(i===2&&n?' · '+n+' min':i===3?' · 10 min':'')+'</small>'+v+'</div>').join('')}</aside>`
+ const a=metrics(p)
+ body=`<time>${stamp(p)}</time><p style="color:#ededed">${esc(condition(p))}</p><aside>${[2,3,10,0,1,4,5,6,7,8,9].filter(i=>!hide.includes(i)).map(i=>'<div class="'+([2,3,10].includes(i)?'wind':'')+'"><small>'+windLabel(p,i)+'</small>'+a[i]+'</div>').join('')}</aside>`
  }
- return `<article class="${old?'old':''}" data-open="${k}"><div class=row><h3>${esc(code(s))} <em>${esc(s.auto_man)} · ${esc(s.data_provider)}</em></h3><button class=star data-pin="${k}" aria-label="Toggle favourite" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><h2>${esc(s.name)}</h2><small>${esc(s.province_territory)} · MSC ${k}</small>${body}${active?(p?raw(p):''):'<button class=link data-open="'+k+'">View history ›</button>'}</article>`
+ return `<article class="${old?'old':''}" data-open="${k}"><div class=row><h3>${esc(code(s))} <em>${esc(s.auto_man)} · ${esc(s.data_provider)}</em></h3><button class=star data-pin="${k}" aria-label="Toggle favourite" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><h2>${esc(s.name)}</h2><small>${esc(s.province_territory)} · MSC ${k}</small>${body}${active?(p?'<small>Max · 10 min is the highest measured wind when no gust is coded. Peak · 1 h uses the hourly maximum. A dash means no report.</small>'+raw(p):''):'<button class=link data-open="'+k+'">View observations ›</button>'}</article>`
 }
 const pending=new Map(),queue=[]
 let running=0
@@ -133,7 +138,7 @@ function detail(k,h){
  queue.push([k,gen]);pump()
  if(h)historyRows(k,h,gen);else $('extra').innerHTML=extras(find(k))
 }
-const fields='obs_date_tm,air_temp,dwpt_temp,mslp,stn_pres,vis,rel_hum,max_wnd_gst_spd_10m_pst10mts,'+['2mts','10mts','1mt'].flatMap(n=>['avg_wnd_spd_10m_pst'+n,'avg_wnd_dir_10m_pst'+n]).join(',')
+const fields='obs_date_tm,air_temp,dwpt_temp,mslp,stn_pres,vis,rel_hum,max_wnd_gst_spd_10m_pst10mts,max_wnd_spd_10m_pst10mts,max_wnd_spd_10m_pst1hr,max_pk_wnd_spd_10m_pst1hr,'+['2mts','10mts','1mt'].flatMap(n=>['avg_wnd_spd_10m_pst'+n,'avg_wnd_dir_10m_pst'+n]).join(',')
 async function historyRows(k,h,gen){
  const box=$('history'),end=Date.now(),start=end-h*3600000
  box.innerHTML='<section>Loading '+h+' hours of observations…</section>'
@@ -154,7 +159,7 @@ function chart(rows,start,end){
  const n=rows.length,mslp=rows.some(p=>p.mslp!=null),pres=mslp?'mslp':'stn_pres'
  const x=i=>10+580*(Date.parse(rows[i].obs_date_tm)-start)/(end-start)
  let shapes='',legend=''
- for(const [name,color,extract,unit,bar] of [['Wind','#49c6b6',p=>wind(p)[0],wu(),true],['Temp','#ffc956',p=>p.air_temp,tu()], [mslp?'MSLP':'Station','#bca7ff',p=>p[pres],'hPa']]){
+ for(const [name,color,extract,unit,bar] of [['Wind','#bbb',p=>wind(p)[0],wu(),true],['Temp','#ffc956',p=>p.air_temp,tu()], [mslp?'MSLP':'Station','#eee',p=>p[pres],'hPa']]){
  const data=rows.map(p=>{const v=extract(p);return v==null?null:bar?speed(v):name==='Temp'?temp(v):v})
  const valid=data.filter(v=>v!=null)
  if(!valid.length)continue
@@ -177,7 +182,7 @@ function chart(rows,start,end){
  const p=rows[i],a=metrics(p)
  $('cursor').setAttribute('d','M'+x(i)+' 5V225')
  $('slider').value=i
- $('inspect').innerHTML='<time>'+stamp(p)+'</time><br>'+a[0]+' · Wind '+a[2]+' · '+a[mslp?6:7]
+ $('inspect').innerHTML='<time>'+stamp(p)+'</time><br>'+a[0]+' · Wind '+a[2]+' · '+a[mslp?6:7]+'<br>'+windLabel(p,3)+' '+a[3]+' · '+windLabel(p,10)+' '+a[10]
  }
  $('slider').oninput=e=>inspect(+e.target.value)
  $('plot').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);move(e)}
@@ -193,7 +198,7 @@ function chart(rows,start,end){
  function more(){
  for(let j=0;j<36&&count<n;j++){
  const p=rows[n-1-count++],a=metrics(p)
- $('records').insertAdjacentHTML('beforeend','<details><summary>'+stamp(p)+'<small>'+a[0]+' · Wind '+a[2]+'</small></summary>'+a.slice(0,8).map((v,i)=>'<p>'+names[i]+' · '+v+'</p>').join('')+'</details>')
+ $('records').insertAdjacentHTML('beforeend','<details><summary>'+stamp(p)+'<small>'+a[0]+' · Wind '+a[2]+'</small></summary>'+[2,3,10,0,1,4,5,6,7].map(i=>'<p>'+windLabel(p,i)+' · '+a[i]+'</p>').join('')+'</details>')
  }
  $('older').hidden=count>=n
  }
@@ -213,7 +218,7 @@ document.onclick=async e=>{
  else if(b?.id==='refresh'){loadFeeds();if(active){cache.delete(active);detail(active,period)}else{cache.clear();home()}}
  else if(b?.id==='share'){
  const p=cache.get(active),s=find(active)
- const text=code(s)+' '+s.name+(p?'\n'+stamp(p)+'\n'+metrics(p).map((v,i)=>names[i]+' '+v).join('\n'):'')+'\nECCC GeoMet'
+ const text=code(s)+' '+s.name+(p?'\n'+stamp(p)+'\n'+metrics(p).map((v,i)=>windLabel(p,i)+' '+v).join('\n'):'')+'\nECCC GeoMet'
  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);b.textContent='Copied'}}catch(err){if(err.name!=='AbortError')msg.textContent='Sharing unavailable'}
  }
  else if(!active&&e.target.closest('[data-open]')){backY=scrollY;detail(e.target.closest('[data-open]').dataset.open,0);scrollTo(0,0)}
