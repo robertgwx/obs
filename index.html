@@ -154,18 +154,43 @@ function symbol(label,night){
  const mainly=label==='Mainly clear'
  return '<svg aria-hidden="true" viewBox="0 0 48 48">'+(night?'<g transform="translate(-1 0) scale(.64)">'+moon+'</g>':'<circle cx="17" cy="17" r="12" fill="#ffcf63"/>')+'<g transform="'+(mainly?'translate(16 17) scale(.7)':label==='Partly cloudy'?'translate(9 13) scale(.86)':'translate(0 10)')+'">'+cloud+'</g></svg>'
  }
- const snow='M24 31v14m-6-11 12 8m-12 0 12-8'
- const wet=label.split(' · ').find(x=>/rain|drizzle|shower|precip/i.test(x))||''
- const rain=/heavy/i.test(wet)?'M13 33l-5 10M21 33l-5 10M29 33l-5 10M37 33l-5 10':
- /light|drizzle/i.test(wet)?'M20 34l-2 5M30 34l-2 5':'M15 33l-3 6m12-6-4 10m13-10-3 6'
- const [colour,path]=/thunder|lightning/i.test(label)?['#ffca54','M26 22l-9 13h8l-4 10 12-15h-9l2-8Z']:
- /freezing (?:rain|drizzle)|ice pellet|hail|rain.*snow|snow.*rain/i.test(label)?['#c5b0ff','M11 32l-3 7m31-7-3 7'+snow]:
- /snow|ice crystal/i.test(label)?['#90deff',snow]:
- wet?['#5fbaff',rain]:
- /obscured|fog|mist|haze|smoke|dust|sand/i.test(label)?['#a5ced9','M9 34h25m-20 6h25']:
- /clear|sunny/i.test(label)?['#ffcf63','M24 5v5m0 28v5M5 24h5m28 0h5M10 10l4 4m20 20 4 4M10 38l4-4m20-20 4-4M14 24a10 10 0 1 0 20 0 10 10 0 1 0-20 0']:
- /cloud|overcast/i.test(label)?['#ccc','']:['#bbb','M17 18a7 7 0 1 1 11 6q-4 2-4 6m0 5v1']
- return '<svg aria-hidden="true" viewBox="0 0 48 48">'+(colour==='#bbb'||colour==='#ffcf63'?'':cloud)+'<path fill="none" stroke="'+colour+'" stroke-width="3" d="'+path+'"/></svg>'
+ const svg=body=>'<svg aria-hidden="true" viewBox="0 0 48 48">'+body+'</svg>'
+ const line=(d,c,w=2.6)=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" d="'+d+'"/>'
+ const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const blue='#65bbff',ice='#a1eaff',violet='#c4a4ff',gold='#ffcd62'
+ const flake=(x,y,r)=>'<g transform="translate('+x+' '+y+') scale('+r/7+')">'+line('M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5',ice,2.5)+'</g>'
+ const wind=line('M5 17h19a5 5 0 1 0-5-5M9 24h29a4 4 0 1 0-4-4M4 31h22a5 5 0 1 1-5 5','#87ddd5',3)
+ const wet=label.split(' · ').find(x=>/rain|snow|drizzle|shower|precip|pellet|hail/i.test(x))||label
+ const level=/heavy/i.test(wet)?2:/light|slight/i.test(wet)?0:1
+ const rain=line(['M20 34l-2 5M30 34l-2 5','M15 33l-3 6m12-6-4 10m13-10-3 6','M13 33l-5 10M21 33l-5 10M29 33l-5 10M37 33l-5 10'][level],blue,3)
+ const sun=dot(13,13,10,gold)
+ const cover=(/shower/i.test(label)?night?'<g transform="scale(.55)">'+moon+'</g>':sun:'')+cloud
+ const fog=line('M6 34h36M12 41h24','#a5ced9',3)
+ const pellets=(r,c)=>[18,30,9,39].slice(0,level+2).map((x,i)=>dot(x,i%2?40:35,r,c)).join('')
+ if(/whiteout/i.test(label))return svg(flake(24,21,16)+line('M4 12h11M32 12h12M4 30h13M31 30h13M8 40h32','#def5ff',3))
+ if(/blowing spray/i.test(label))return svg(wind+dot(10,40,2,blue)+dot(36,34,3,blue)+dot(42,41,2,blue))
+ if(/dew/i.test(label))return svg('<path fill="'+blue+'" d="M24 4Q10 21 10 29a14 14 0 0 0 28 0Q38 21 24 4Z"/>'+line('M16 29q0 6 6 8','#ccf5ff'))
+ if(/rime|hoarfrost|glaze|ice crust/i.test(label))return svg(flake(24,18,13)+line('M6 36h36M13 42h22',violet,3))
+ if(/tornado|funnel|waterspout/i.test(label))return svg(line('M5 8Q24 4 43 8L14 15H37L11 22H31L15 29H27L18 36L22 42','#c7baff',3.5))
+ if(/thunder|lightning/i.test(label))return svg(cloud+(/rain/i.test(label)?line('M12 33l-3 7M37 33l-3 7',blue):'')+'<path fill="'+gold+'" d="M24 19l-9 16h8l-3 12 14-20h-9l5-8Z"/>')
+ if(/blowing snow|drifting snow/i.test(label))return svg(wind+flake(9,39,5)+(/blowing/i.test(label)?flake(35,8,6)+flake(38,35,5):''))
+ if(/freezing (?:rain|drizzle|precip)/i.test(label))return svg(cloud+(/freezing drizzle/i.test(label)?pellets(1.7,violet):line('M14 33l-3 6M24 33l-3 6M34 33l-3 6',violet,3))+line('M7 44H39',ice))
+ if(/hail|ice pellets|snow pellets|snow grains/i.test(label))return svg(cover+pellets(/hail/i.test(label)?4:/grains/i.test(label)?1.6:2.8,/ice pellets/i.test(label)?violet:ice))
+ if(/mixed precip|rain.*snow|snow.*rain|drizzle.*snow|snow.*drizzle/i.test(label))return svg(cover+line('M13 33l-4 9M21 33l-4 9',blue,3)+flake(33,38,7))
+ if(/snow/i.test(label))return svg(cover+[flake(24,38,7),flake(15,37,6)+flake(32,39,6),flake(10,38,6)+flake(24,36,6)+flake(38,40,6)][level])
+ if(/ice crystals|diamond dust/i.test(label))return svg(flake(18,22,15)+flake(37,35,7)+flake(36,9,5))
+ if(/drizzle/i.test(label)&&!/rain/i.test(label))return svg(cover+pellets(1.7,blue)+(level===2?dot(20,43,1.7,blue)+dot(29,33,1.7,blue):''))
+ if(/rain|shower|precip/i.test(label))return svg(cover+rain)
+ if(/freezing fog|^ice fog/i.test(label))return svg(cloud+fog+flake(33,15,9))
+ if(/fog|obscured/i.test(label))return svg(cloud+fog)
+ if(/mist/i.test(label))return svg(line('M9 15h23M4 23h38M16 31h24M8 39h18','#a7d7e1',3))
+ if(/haze/i.test(label))return svg((night?moon:sun)+line('M5 22h38M9 30h28M4 38h36','#edbd83',3))
+ if(/smoke|ash/i.test(label))return svg(line('M11 40C29 29 1 25 16 12M23 40C41 26 11 21 27 5M35 40C49 27 25 22 38 12','#baafa9',4))
+ if(/dust|sand/i.test(label))return svg(wind+dot(8,9,3,gold)+dot(36,36,3,gold)+dot(13,40,2,gold))
+ if(/squall|wind/i.test(label))return svg(wind)
+ if(/clear|sunny|no significant cloud/i.test(label))return svg(night?moon:dot(24,24,11,gold)+line('M24 4v5m0 30v5M4 24h5m30 0h5M10 10l4 4m20 20 4 4M10 38l4-4m20-20 4-4',gold,3))
+ if(/cloud/i.test(label))return svg('<g transform="translate(0 5)">'+cloud+'</g>')
+ return svg(line('M17 18a7 7 0 1 1 11 6q-4 2-4 6m0 5v1','#bbb',3))
 }
 const partners=new Map()
 function indexPartners(){
