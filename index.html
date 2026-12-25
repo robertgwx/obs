@@ -155,7 +155,7 @@ function skyCondition(p,main,remarks=''){
 }
 function condition(p,report=''){
  const codes=Object.keys(p).filter(k=>/^prsnt_wx(_\d+)?$/.test(k)&&p[k]!=null).map(k=>p[k])
- const labels=codes.filter(c=>![0,1,2,3,300,301,302,303,808].includes(Number(c))).map(c=>weatherCodes[c]?.replace(/\s*\([^)]*\).*/,'').split(/, sky| - |, rate of fall/)[0]||'SWOB code '+c)
+ const labels=codes.filter(c=>![0,1,2,3,125,300,301,302,303,409,808,809,839].includes(Number(c))).map(c=>weatherCodes[c]?.replace(/\s*\([^)]*\).*/,'').split(/, sky| - |, rate of fall/)[0]||'SWOB code '+c)
  if(labels.length)return [...new Set(labels)].join(' · ')
  const main=report.split(/\bRMK\b/)[0]
  const wx=main.match(/(?:^|\s)([+-]?)(FZ|SH|TS|BL)?(RA|SN|DZ|FG|BR|HZ|PL|GR|FU|TS)(?=\s|$)/)
